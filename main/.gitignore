@@ -1,0 +1,38 @@
+# macOS and temporary editor files
+.DS_Store
+._*
+*~
+*.swp
+*.swo
+
+# ESP-IDF and CMake generated files
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+*.o
+*.a
+*.elf
+*.bin
+*.map
+*.log
+
+# Local tool state and Python environments
+.cache/
+.wrangler/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local credentials (keep example files available to commit)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example

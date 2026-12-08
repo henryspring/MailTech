@@ -1,8 +1,37 @@
-menu "Mailbox cloud enrollment"
+menu "Mailbox cloud"
+    config MAILBOX_CLOUD_URL
+        string "Cloud Worker base URL (HTTPS)"
+        default "https://yellow-tree-2faa.dmdmrd03.workers.dev"
+
     config MAILBOX_ENROLLMENT_TOKEN
         string "Device claim proof key"
         default ""
         help
             Bootstrap secret used only by ESP32 to enroll its unique device token.
             Configure it locally; do not put it in iOS or commit sdkconfig secrets.
+
+    config MAILBOX_BLE_RECOVERY_ALWAYS
+    bool "Advertise authenticated BLE claim endpoint after Wi-Fi provisioning"
+    default y
+    help
+        Keeps BLE available on subsequent boots for physical-proximity
+        ownership recovery. Requires unique per-device SRP credentials.
+endmenu
+
+
+menu "Mailbox provisioning"
+    config MAILBOX_PROV_SALT_HEX
+        string "Security 2 salt (32 hex characters)"
+        default ""
+        help
+            SRP salt encoded as 16 bytes of hexadecimal without spaces or 0x.
+            Configure locally; do not commit sdkconfig values.
+
+    config MAILBOX_PROV_VERIFIER_HEX
+        string "Security 2 verifier (768 hex characters)"
+        default ""
+        help
+            SRP verifier encoded as 384 bytes of hexadecimal without spaces or 0x.
+            Generate it with the salt, username and password used by your client.
+            Configure locally; do not commit sdkconfig values.
 endmenu
